@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aero Analyzer Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="header-left">
+            <span class="logo">AERO<span class="accent">LAB</span></span>
+            <span class="divider">|</span>
+            <span class="system-name">SYSTEM ANALIZY PARAMETRYCZNEJ 2026</span>
+        </div>
+        <div id="status-box" class="status-box">SYSTEM GOTOWY</div>
+    </header>
+
+    <main class="app-main">
+        <aside class="sidebar">
+            <section class="control-section">
+                <h2 class="section-title">GEOMETRIA I MASA</h2>
+                
+                <div class="input-group">
+                    <div class="input-header">
+                        <label>Masa całkowita</label>
+                        <span class="unit-val"><span id="v-m">0.350</span> kg</span>
+                    </div>
+                    <input type="range" id="m" min="0.100" max="2.000" step="0.005" value="0.350">
+                </div>
+
+                <div class="input-group">
+                    <div class="input-header">
+                        <label>Powierzchnia (S)</label>
+                        <span class="unit-val"><span id="v-s">0.150</span> m²</span>
+                    </div>
+                    <input type="range" id="s" min="0.050" max="0.800" step="0.005" value="0.150">
+                </div>
+
+                <div class="input-group">
+                    <div class="input-header">
+                        <label>Rozpiętość (b)</label>
+                        <span class="unit-val"><span id="v-b">1.20</span> m</span>
+                    </div>
+                    <input type="range" id="b" min="0.50" max="2.50" step="0.01" value="1.20">
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h2 class="section-title">AERODYNAMIKA</h2>
+                
+                <div class="input-group">
+                    <div class="input-header">
+                        <label>Profil Cl max</label>
+                        <span class="unit-val" id="v-cl">1.10</span>
+                    </div>
+                    <input type="range" id="cl" min="0.10" max="1.80" step="0.01" value="1.10">
+                </div>
+
+                <div class="input-group">
+                    <div class="input-header">
+                        <label>Prędkość (v)</label>
+                        <span class="unit-val"><span id="v-v">10.0</span> m/s</span>
+                    </div>
+                    <input type="range" id="v" min="1" max="40" step="0.5" value="10.0">
+                </div>
+
+                <div class="input-group">
+                    <div class="input-header">
+                        <label>Opór Cd0</label>
+                        <span class="unit-val" id="v-cd0">0.025</span>
+                    </div>
+                    <input type="range" id="cd0" min="0.010" max="0.100" step="0.001" value="0.025">
+                </div>
+            </section>
+        </aside>
+
+        <section class="stage">
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <span class="stat-label">SIŁA NOŚNA</span>
+                    <div class="stat-value"><span id="r-lift">0.00</span><small>N</small></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">V PRZECIĄGNIĘCIA</span>
+                    <div class="stat-value"><span id="r-stall">0.0</span><small>m/s</small></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">DOSKONAŁOŚĆ</span>
+                    <div class="stat-value"><span id="r-glide">0.0</span><small>L/D</small></div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">REYNOLDS</span>
+                    <div class="stat-value"><span id="r-re">0</span></div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="mainChart"></canvas>
+            </div>
+
+            <footer class="bottom-bar">
+                <div class="b-item"><strong>OBCIĄŻENIE:</strong> <span id="r-load">0.00</span> kg/m²</div>
+                <div class="b-item"><strong>Cdi:</strong> <span id="r-cdi">0.0000</span></div>
+                <div class="b-item"><strong>WYDŁUŻENIE (AR):</strong> <span id="r-ar">0.0</span></div>
+            </footer>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
